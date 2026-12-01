@@ -31,7 +31,8 @@ vínculos: a tag  tem que conectar o arquivo CSS no  e a tag  carregue o arquivo
 
 
 etapa 3:
-ontexto: o projeto backend já possui servidor Express, MongoDB configurado
+BACKEND
+contexto: o projeto backend já possui servidor Express, MongoDB configurado
 
 
 tarefa: agora deve ser constrúido o modelo de coleção de livros e rotas CRUD para cadastrar, listar, buscar por ID, editar e excluir ( get / livros, post / livros, delete / livros/:id, put / livros/:id, get / livros/:id)
@@ -49,3 +50,17 @@ Resposta 200 ao listar, buscar por ID ou editar
 Resposta 400 com mensagem de erro clara ao tentar cadastrar ou editar sem um campo obrigatório
 .
 Resposta 404 ("não encontrado") quando um ID inexistente ou inválido for buscado, editado ou excluído, sem derrubar a aplicação
+
+
+FRONTEND
+contexto: temos que fazer o front end da entidade livros
+
+
+tarefa: deve fazer as quatro operações  do CRUD ( listar, cadastrar, editar e excluir com confirmação ) para a entidade de livros, os campos sao titulo(obrigatorio) e autor(obrigatorio)
+
+
+restrições: nao crie pastas, não adicione campos extras que não foram planejados e não utilize bibliotecas externas de terceiros
+
+
+pronto quando:a listagem deve consumir a URL pública do Render( https://biblioteca-servidor-igor.onrender.com/livros ), a exclusão deve pedir confirmação do usuário antes de disparar o DELETE, a edição via PUT deve alterar o mesmo registro sem duplicá-lo. Caso que deve falhar: tentar enviar o formulário com o título ou autor em branco deve receber a resposta com status HTTP 400 do servidor e exibir uma mensagem de erro clara na tela para o usuario, sem travar a aplicação
+

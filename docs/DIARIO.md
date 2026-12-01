@@ -34,3 +34,26 @@ ETAPA 3:
   3. *Susto na interface do VS Code:* Ocorreu um cancelamento de prompt no chat que pareceu apagar o código, mas a integridade dos arquivos foi confirmada e recuperada via Git (`git restore .` e histórico do repositório).
 - **Como foi resolvido:** Ajuste manual de credenciais no Atlas e no Render, validação local com comandos `curl` e atualização da branch `main` via `git push`.
 - **Próximos passos:** Iniciar a criação da branch de frontend (`biblioteca`) para desenvolver a interface gráfica da entidade de livros.
+
+
+Conclusão do Frontend dos Livros
+
+## [Dia 3] - Conclusão do Frontend e Validação da Entidade Livros
+
+- **O que foi feito:** 
+  - Criação e integração da interface gráfica no frontend (`index.html`, `script.js`, `style.css`) conectada à URL pública da API do backend no Render (`https://biblioteca-servidor-igor.onrender.com/livros`) [1, 3].
+  - Validação das quatro operações do CRUD no site público hospedado no Netlify: cadastro, listagem, edição via `PUT` no mesmo registro e exclusão com confirmação [2].
+  - Testes do caso de falha obrigatorio: envio de formulário com campos em branco (`titulo` ou `autor`) capturado com status HTTP 400 e exibição de mensagem clara na tela, sem quebrar a aplicação [2].
+  - Registro das respostas recebidas da cliente (Antônia): confirmação de exemplar único por título, prazo de devolução de 7 dias e bloqueio de novos empréstimos em caso de atraso (sem aplicação de multa).
+
+- **Erros e Dificuldades Enfrentadas:**
+  1. *Integração com a API Pública:* Necessidade de garantir que o frontend fizesse requisições corretas para o Render consumindo o endpoint `/livros` [3].
+  2. *Tratamento do Erro 400:* Garantir que a interface tratasse a resposta de falha do servidor ao submeter campos obrigatórios vazios sem recarregar a página ou travar a execução do script [2].
+
+- **Como foi resolvido:**
+  - Leitura prévia do *diff* de alterações fornecido pelo Copilot antes da aceitação do código [4].
+  - Execução de testes práticos de sucesso e de falha em janela anônima no navegador acessando a URL pública do Netlify [2, 5].
+
+- **Próximos passos:** 
+  - Atualização do `docs/PLANO.md` com as novas regras de negócio confirmadas pela cliente.
+  - Início da **Etapa 4**: Desenvolvimento do backend e frontend da segunda entidade (`emprestimos`), incluindo o filtro de empréstimos em aberto e a regra de negócio [6, 7].

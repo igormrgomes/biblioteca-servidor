@@ -24,8 +24,8 @@ vai saber no momento que receber uma solução em que ela consiga saber na hora 
 
 
 
-3 . SUPOSIÇÕES
-acredito que tenha prazo de devolução de 14 dias, haverá multa por atraso.
+3 . REGRAS DE NEGÓCIO
+prazo de 7 dias, exemplar único por título e bloqueio por atraso sem multa
 
 
 
