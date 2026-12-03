@@ -78,3 +78,23 @@ Conclusão do Frontend dos Livros
 - **Próximos passos:**
   - Conectar o frontend (`biblioteca`) ao backend público do Render para a construção da interface gráfica de **Empréstimos**.
   - Implementar o vínculo de seleção de livros vindo da API, a exibição do título do livro na tabela e o filtro para empréstimos em aberto.
+
+  ## Frontend da Entidade Empréstimos e Integração com a API
+
+- **O que foi feito:**
+  - Desenvolvimento da interface gráfica do CRUD de empréstimos nos arquivos `index.html`, `script.js` e `style.css`.
+  - Integração do formulário com a rota `GET /livros` da API pública no Render (`https://biblioteca-servidor-igor.onrender.com/livros`), alimentando dinamicamente o campo `<select>` para seleção do livro.
+  - Implementação das operações de listagem (`GET`), cadastro (`POST`), edição (`PUT` no mesmo registro) e exclusão com confirmação (`DELETE`).
+  - Tratamento do erro HTTP 400 retornado pelo backend ao enviar o formulário com campos obrigatórios vazios, exibindo mensagem amigável na tela sem travar a aplicação.
+  - Testes do fluxo completo realizados com sucesso no site público hospedado no Netlify em janela anônima.
+
+- **Erros e Dificuldades Enfrentadas:**
+  1. *Carregamento Dinâmico do Select:* Garantir que a lista de livros fosse buscada da API e estivesse disponível no menu suspenso do formulário no momento correto.
+  2. *Preservação da Tela de Livros:* Assegurar que a criação dos seletores e scripts de empréstimos não alterasse o funcionamento ou o layout da tela de livros já concluída.
+
+- **Como foi resolvido:**
+  - Revisão atenta do *diff* de alterações gerado pela IA antes de aceitar o código, garantindo que o CRUD de livros permanecesse intacto.
+  - Execução de requisição `fetch` assíncrona para buscar os livros cadastrados na API pública e popular dinamicamente as opções do `<select>`.
+
+- **Próximos passos:**
+  - Avançar para o **Bloco 2 da Etapa 4**: Cruzamento de dados para exibir o **título do livro** na tabela de empréstimos em vez de exibir o ID/código.

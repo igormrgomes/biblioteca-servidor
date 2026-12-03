@@ -83,3 +83,31 @@ pronto quando: as rotas devem funcionar e responder com os códigos de status HT
 - DELETE em /emprestimos/:id com sucesso retorna 200;
 - Tentativa de POST ou PUT sem campos obrigatórios retorna status 400 com mensagem clara;
 - Consulta, edição ou exclusão de ID inexistente ou inválido retorna status 404.
+
+## FRONTEND
+contexto: criação da interface gráfica para a entidade emprestimos
+
+
+tarefa: construir as operações CRUD ( listar, cadastrar, editar e excluir com confirmação ) para empréstimos
+
+
+importante: o formulario deve ter um campo de seleção() para escolher o livro, cujas opções devem ser alimentadas dinamicamente consumindo a rota GET /livros do backend
+
+
+campos: livro_id (obrigatorio, via select), nome_leitor(obrigatorio), telefone_leitor (opcional), data_emprestimo(obrigatorio, AAAA-MM-DD) e  data_prevista_devolucao(obrigatório, AAAA-MM-DD)
+
+
+restrições: não criar pastas, não utilizar bibliotecas externas de terceiros e não alterar a interface/CRUD já existente de livros
+
+
+pronto quando: a listagem consuma a URL pública do RENDER
+(https://biblioteca-servidor-igor.onrender.com/emprestimos)
+
+
+a exclusão peça confirmação do usuário antes do DELETE
+
+
+a edição via PUT altere o mesmo registro sem duplicá-lo
+
+
+caso de falha(obrigatorio): tentar enviar o formulário com campos obrigatórios vazios receba a resposta HTTP 400 do servidor  e exiba uma mensagem de erro clara na tela, sem travar a aplicação
