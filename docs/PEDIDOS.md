@@ -1,6 +1,5 @@
-dia 2: 
 
-BIBLIOTECA-SERVIDOR
+## BIBLIOTECA-SERVIDOR
 o nosso projeto é o backend em Node.js com Express. Inclua as dependências essenciais: express, cors e dotenv(necessario para ler variáveis de ambiente no deploy).
 
 
@@ -18,7 +17,7 @@ arquivo principal(server.js): crie a aplicação Express configurada com os midd
 
 A porta da aplicação deve escutar process.env.PORT || 3000, garantindo compatibilidade com plataformas de deploy como o render
 
-BIBLIOTECA-SITE
+## BIBLIOTECA-SITE
 arquivos a serem criados:
 crie o arquivo index.html com arquivos de apoio como style.css para estilos e script.js para lógica do front end
 
@@ -30,8 +29,8 @@ inclua o titulo da biblioteca ( Biblioteca da Associação de Moradores do Jardi
 vínculos: a tag  tem que conectar o arquivo CSS no  e a tag  carregue o arquivo JavaScript ao final do 
 
 
-etapa 3:
-BACKEND
+## etapa 3:
+## BACKEND
 contexto: o projeto backend já possui servidor Express, MongoDB configurado
 
 
@@ -64,3 +63,23 @@ restrições: nao crie pastas, não adicione campos extras que não foram planej
 
 pronto quando:a listagem deve consumir a URL pública do Render( https://biblioteca-servidor-igor.onrender.com/livros ), a exclusão deve pedir confirmação do usuário antes de disparar o DELETE, a edição via PUT deve alterar o mesmo registro sem duplicá-lo. Caso que deve falhar: tentar enviar o formulário com o título ou autor em branco deve receber a resposta com status HTTP 400 do servidor e exibir uma mensagem de erro clara na tela para o usuario, sem travar a aplicação
 
+
+
+
+## etapa 4:
+## BACKEND
+contexto: criação da segunda entidade (emprestimos) no backend
+
+tarefa: criar o modelo Mongoose ( Livro / Emprestimo ) e das rotas CRUD ( GET, POST, PUT, DELETE ) em /emprestimos, Campos: livro_id (obrigatorio, id do livro), nome_leitor(obrigatorio), telefone_leitor(opcional), data_emprestimo(obrigatório, AAAA-MM-DD), data_prevista_devolução(obrigatório, AAAA-MM-DD) e data_devolucao(opcional/vazio enquanto estiver em aberto)
+validações de campos obrigatórios(retornando status 400) e checagem de ID válido/inexistente(retornando status 404)
+
+restrições: não alterar as rotas existentes de livros, não criar pastas desnecessárias e manter a convenção de datas em AAAA-MM-DD
+
+pronto quando: as rotas devem funcionar e responder com os códigos de status HTTP corretos:
+
+- POST em /emprestimos com dados completos retorna 201;
+- GET em /emprestimos e /emprestimos/:id retorna 200;
+- PUT em /emprestimos/:id com dados válidos retorna 200;
+- DELETE em /emprestimos/:id com sucesso retorna 200;
+- Tentativa de POST ou PUT sem campos obrigatórios retorna status 400 com mensagem clara;
+- Consulta, edição ou exclusão de ID inexistente ou inválido retorna status 404.

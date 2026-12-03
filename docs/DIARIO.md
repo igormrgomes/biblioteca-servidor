@@ -57,3 +57,24 @@ Conclusão do Frontend dos Livros
 - **Próximos passos:** 
   - Atualização do `docs/PLANO.md` com as novas regras de negócio confirmadas pela cliente.
   - Início da **Etapa 4**: Desenvolvimento do backend e frontend da segunda entidade (`emprestimos`), incluindo o filtro de empréstimos em aberto e a regra de negócio [6, 7].
+
+
+  ## Backend da Entidade Empréstimos e Validação das Rotas CRUD
+
+- **O que foi feito:**
+  - Criação do modelo Mongoose (`models/Emprestimo.js`) e das rotas CRUD (`routes/emprestimos.js`) para a entidade de empréstimos (`/emprestimos`), suportando as operações `GET`, `POST`, `PUT` e `DELETE`.
+  - Implementação das validações dos campos obrigatórios (`livro_id`, `nome_leitor`, `data_emprestimo`, `data_prevista_devolucao`), formato de data `AAAA-MM-DD` e verificação da existência de IDs válidos e livros associados no MongoDB.
+  - Testes práticos via requisições HTTP (`curl`) cobrindo cenários de sucesso (status 201 para `POST` e 200 para `GET`, `PUT` e `DELETE`) e casos de falha obrigatórios (status 400 para campos ausentes/inválidos e status 404 para IDs inexistentes).
+  - Integrado o código da branch `feat/backend-emprestimos` na branch `main` e publicado no GitHub para deploy automático no Render.
+
+- **Erros e Dificuldades Enfrentadas:**
+  1. *Divergência de Nomenclatura com Acentuação:* O backend gerou a validação manual do formulário utilizando a palavra acentuada (`data_prevista_devolução`), o que fazia as requisições com a chave sem acento (`data_prevista_devolucao`) falharem com erro HTTP 400.
+  2. *Cache do Servidor em Execução:* Após salvar as correções nos arquivos, o processo do Node.js mantinha o código antigo em memória até ser reiniciado manualmente.
+
+- **Como foi resolvido:**
+  - Padronização rigorosa de todas as referências ao campo para `data_prevista_devolucao` (sem caracteres especiais) no schema do Mongoose e nas rotas.
+  - Encerramento do processo do Node no terminal (`kill`/`taskkill`) e reinicialização do servidor (`node server.js`), permitindo a validação completa de todos os testes locais com sucesso.
+
+- **Próximos passos:**
+  - Conectar o frontend (`biblioteca`) ao backend público do Render para a construção da interface gráfica de **Empréstimos**.
+  - Implementar o vínculo de seleção de livros vindo da API, a exibição do título do livro na tabela e o filtro para empréstimos em aberto.
