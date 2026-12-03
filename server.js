@@ -4,12 +4,14 @@ const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
 const livrosRouter = require('./routes/livros');
+const emprestimosRouter = require('./routes/emprestimos');
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 app.use('/livros', livrosRouter);
+app.use('/emprestimos', emprestimosRouter);
 
 app.use((error, req, res, next) => {
   console.error('Erro ao processar requisição:', error);

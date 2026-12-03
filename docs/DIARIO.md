@@ -38,7 +38,7 @@ ETAPA 3:
 
 Conclusão do Frontend dos Livros
 
-## [Dia 3] - Conclusão do Frontend e Validação da Entidade Livros
+## Conclusão do Frontend e Validação da Entidade Livros
 
 - **O que foi feito:** 
   - Criação e integração da interface gráfica no frontend (`index.html`, `script.js`, `style.css`) conectada à URL pública da API do backend no Render (`https://biblioteca-servidor-igor.onrender.com/livros`) [1, 3].
