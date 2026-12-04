@@ -98,3 +98,13 @@ Conclusão do Frontend dos Livros
 
 - **Próximos passos:**
   - Avançar para o **Bloco 2 da Etapa 4**: Cruzamento de dados para exibir o **título do livro** na tabela de empréstimos em vez de exibir o ID/código.
+
+
+
+  ### Finalização da Etapa 4 e Regra de Negócio
+
+- **O que foi feito:** Finalização da segunda entidade (empréstimos), cruzamento de dados para exibição do título do livro na tabela, implementação do filtro de empréstimos em aberto e aplicação da regra de negócio de disponibilidade de livros no backend com tratamento de erro no frontend.
+- **O erro da IA:** Na primeira tentativa de aplicar a verificação da regra de negócio, o Copilot falhou silenciosamente na consulta ao banco MongoDB. Ele permitiu o cadastro de empréstimos duplicados para o mesmo livro (retornando status 201 Created em vez de 400 Bad Request) por não tratar adequadamente a comparação do ID do livro e as variações do status do campo `data_devolucao` (valores `null`, string vazia `""` ou campo inexistente).
+- **Como percebi o erro:** Ao executar o teste prático do "caso que deve falhar" (tentando realizar dois empréstimos seguidos do mesmo livro sem preencher a data de devolução), observei que o sistema aceitava o registro normalmente e duplicava a linha na tabela sem barrar o cadastro.
+- **Como foi corrigido:** O pedido ao Copilot foi refatorado para criar o middleware `validarLivroDisponivel` utilizando o operador `$or` na busca do Mongoose. Além disso, ajustou-se a função de submit no frontend para tratar o bloco `if (!resposta.ok)` e exibir o `alert()` com a mensagem enviada pelo backend.
+- **Status do Mínimo:** Mínimo da rubrica congelado, 100% testado e publicado no Render e no Netlify.

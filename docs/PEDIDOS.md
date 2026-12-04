@@ -111,3 +111,33 @@ a edição via PUT altere o mesmo registro sem duplicá-lo
 
 
 caso de falha(obrigatorio): tentar enviar o formulário com campos obrigatórios vazios receba a resposta HTTP 400 do servidor  e exiba uma mensagem de erro clara na tela, sem travar a aplicação
+
+
+
+
+---
+## REGRA DE NEGÓCIO
+
+Repositório: biblioteca-servidor
+Branch: feat/regra-negocio-emprestimo
+Pedido:
+contexto: implementação da regra de negócio na rota POST /emprestimos no repositório biblioteca-servidor.
+
+tarefa: adicionar a validação de disponibilidade de livro na rota POST /emprestimos. Antes de salvar o registro, verificar na coleção de empréstimos se já existe um empréstimo em aberto para o livro_id informado. A busca deve localizar registros onde livro_id seja igual ao req.body.livro_id e o campo data_devolucao esteja em aberto (usando $or para checar null, string vazia "" ou campo inexistente $exists: false). Se encontrar um empréstimo em aberto, recusar o cadastro e responder com status HTTP 400 e a mensagem JSON: { "mensagem": "Este livro já está emprestado e não possui data de devolução" }.
+
+restrições: não criar novos arquivos ou pastas, não alterar outras rotas ou a entidade de livros e não instalar pacotes externos.
+
+pronto quando: tentar cadastrar um novo empréstimo para um livro que já possui um empréstimo em aberto recuse com status HTTP 400 e exiba a mensagem clara de erro, sem salvar no banco de dados.
+
+---
+
+Repositório: biblioteca-site
+Branch: feat/tratamento-erro-emprestimo
+Pedido:
+contexto: alteração no formulário/script de cadastro de empréstimos do repositório front end (biblioteca)
+
+tarefa: verifique se a resposta da requisição POST /emprestimos não foi bem-sucedida (if (!resposta.ok)). Se o servidor retornar status de erro (como HTTP 400), a função deve capturar a mensagem JSON enviada pela API e exibi-la através de um alert(), interrompendo o fluxo e impedindo que a tabela seja atualizada como se tivesse dado certo.
+
+restrições: não deve ser criado novos arquivos ou pastas, nem instaladas bibliotecas externas ou alteradas outras telas do sistema.
+
+pronto quando: o teste do caso que deve falhar (tentar cadastrar um empréstimo para um livro que já está emprestado) deve disparar o alert() na tela com a mensagem vinda do backend ("Este livro já está emprestado e não possui data de devolução"), sem fechar o formulário e sem salvar registro na tabela.
