@@ -110,6 +110,30 @@ async function validarLivroExiste(req, res, next) {
   }
 }
 
+async function validarLivroDisponivel(req, res, next) {
+  try {
+    const livroId = new mongoose.Types.ObjectId(String(req.body.livro_id));
+    const emprestimoAberto = await Emprestimo.findOne({
+      livro_id: livroId,
+      $or: [
+        { data_devolucao: null },
+        { data_devolucao: '' },
+        { data_devolucao: { $exists: false } },
+      ],
+    });
+
+    if (emprestimoAberto) {
+      return res.status(400).json({
+        mensagem: 'Este livro já está emprestado e não possui data de devolução',
+      });
+    }
+
+    return next();
+  } catch (error) {
+    return next(error);
+  }
+}
+
 function dadosEmprestimo(body) {
   return {
     livro_id: body.livro_id,
@@ -130,7 +154,7 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-router.post('/', validarCampos, validarLivroExiste, async (req, res, next) => {
+router.post('/', validarCampos, validarLivroExiste, validarLivroDisponivel, async (req, res, next) => {
   try {
     const emprestimo = await Emprestimo.create(dadosEmprestimo(req.body));
     return res.status(201).json(emprestimo);
