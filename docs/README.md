@@ -26,3 +26,27 @@ Sistema de gestão desenvolvido para os voluntários da biblioteca comunitária 
    ```bash
    git clone [suspicious link removed]
    cd biblioteca-servidor
+
+
+ ## Instale as dependências:
+npm install
+
+
+## Crie um arquivo .env na raiz do projeto contendo as seguintes variáveis (utilize suas próprias credenciais):
+PORT=3000
+MONGODB_URI=sua_string_de_conexao_mongodb
+
+
+## Inicie o servidor:
+node server.js
+
+
+
+## Tecnologias Utilizadas
+Node.js e Express (Backend)
+MongoDB e Mongoose (Banco de Dados)
+HTML5, CSS3 e JavaScript (Frontend)
+
+
+
+Após atualizar e commitar o `README.md` na `main`, confirme se não há segredos ou senhas no código e se o `git status` está limpo [6]. Quando estiver pronto, me avise para darmos início à nossa **Defesa Simulada do Dia 10**!
